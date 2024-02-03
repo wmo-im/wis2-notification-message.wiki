@@ -68,5 +68,5 @@ zip -r wis2-notification-message-x.y.zip x.y
 - Send WMO Secretariat a link to the release
 - deploy release on schemas.wmo.int server
   - copy zipfile to server
-  - cd to directory corresponding to https://schemas/wmo.int/wnm
+  - cd to directory corresponding to https://schemas.wmo.int/wnm
   - run `unzip wnm-x.y.zip`
