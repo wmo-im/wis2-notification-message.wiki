@@ -37,7 +37,7 @@ This directory contains the following artifacts for the WIS2 Notification Messag
 - kpis: Informative key performance indicators to evaluate WNM records
 - schemas: Normative JSON Schema for validating WNM records
 - standard: Draft PDF copy of the standard with Abstract Test Suite (ATS)
-- wnm-x.y.z.zip: Zip file of the above artifacts 
+- Zip file of the above artifacts 
 
 The official standard will be published in the Manual on the WMO Information System (WMO-No. 1060), Volume II, Appendix E. 
 [https://library.wmo.int/idurl/4/68731]. 
