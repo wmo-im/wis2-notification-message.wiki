@@ -26,6 +26,24 @@ The following steps are taken when creating a WNM release:
   git tag -a x.y.z -m 'tagging release x.y.z'
   git push --tags
   ```
+3. Create `README.txt`
+
+Create the following file in `/tmp/README.txt`:
+
+```
+This directory contains the following artifacts for the WIS2 Notification Message (WNM), version x.y.z (draft):
+
+- examples: Informative examples of WNM records
+- kpis: Informative key performance indicators to evaluate WNM records
+- schemas: Normative JSON Schema for validating WNM records
+- standard: Draft PDF copy of the standard with Abstract Test Suite (ATS)
+- wnm-x.y.z.zip: Zip file of the above artifacts 
+
+The official standard will be published in the Manual on the WMO Information System (WMO-No. 1060), Volume II, Appendix E. 
+[https://library.wmo.int/idurl/4/68731]. 
+
+The official codelists will be published at https://codes.wmo.int/wis/.
+```
 
 4. Create release zip
 ```bash
@@ -43,6 +61,7 @@ cd ../..
 cp examples/* release/x.y.z/examples
 cp schemas/wis2-notification-message-bundled.json release/x.y.z/schemas/wis2-notification-message-bundled.json
 cp standard/wis2-notification-message.pdf release/x.y.z/standard/wnm-x.y.z.pdf
+mv /tmp/README.txt release/x.y.z
 cp kpi/wis2-notification-message-kpi.pdf release/x.y.z/kpi/wis2-notification-message-kpi-x.y.z.pdf
 cd release
 zip -r wis2-notification-message-x.y.z.zip x.y.z
