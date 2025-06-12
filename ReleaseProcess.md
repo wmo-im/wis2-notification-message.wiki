@@ -14,6 +14,7 @@ The following steps are taken when creating a WNM release:
 1. Update release version in `main` branch
 - Edit `standard/index.adoc`
   - update the `:version:` tag/marker
+  - update the :copyright: tag/marker (i.e. 2024-2025, 2024-2026, etc.)
 - Edit `kpi/index.adoc`
   - update the `:version:` tag/marker
 - Edit `schemas/wis2-notification-message-bundled.json`
@@ -26,26 +27,8 @@ The following steps are taken when creating a WNM release:
   git tag -a x.y.z -m 'tagging release x.y.z'
   git push --tags
   ```
-3. Create `README.txt`
 
-Create the following file in `/tmp/README.txt`:
-
-```
-This directory contains the following artifacts for the WIS2 Notification Message (WNM), version x.y.z (draft):
-
-- examples: Informative examples of WNM records
-- kpis: Informative key performance indicators to evaluate WNM records
-- schemas: Normative JSON Schema for validating WNM records
-- standard: Draft PDF copy of the standard with Abstract Test Suite (ATS)
-- Zip file of the above artifacts 
-
-The official standard will be published in the Manual on the WMO Information System (WMO-No. 1060), Volume II, Appendix E. 
-[https://library.wmo.int/idurl/4/68731]. 
-
-The official codelists will be published at https://codes.wmo.int/wis/.
-```
-
-4. Create release zip
+3. Create release zip
 ```bash
 # build specification documents
 cd standard
@@ -67,6 +50,10 @@ cd release
 zip -r wis2-notification-message-x.y.z.zip x.y.z
 ```
 
+4. Deploy release on schemas.wmo.int server
+  - copy zipfile to server
+  - cd to directory corresponding to https://schemas.wmo.int/wnm
+  - run `unzip wis2-notification-message-x.y.z.zip`
 
 5. Create a release on GitHub.
 
@@ -74,10 +61,8 @@ zip -r wis2-notification-message-x.y.z.zip x.y.z
 - Click 'Draft a new release'
 - Under 'Tag Version' add the relevant release tag (x.y.z)
 - Release title should be `x.y.z`
-- TODO: add release description
+- upload zipfile created in Step 3
+- add release description
+  - click 'Generate release notes' comparing to previous release
 - Click 'Publish release'
 - Send WMO Secretariat a link to the release
-- deploy release on schemas.wmo.int server
-  - copy zipfile to server
-  - cd to directory corresponding to https://schemas.wmo.int/wnm
-  - run `unzip wnm-x.y.zip`
