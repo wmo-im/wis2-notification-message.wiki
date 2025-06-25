@@ -15,8 +15,13 @@ The following steps are taken when creating a WNM release:
 - Edit `standard/index.adoc`
   - update the `:version:` tag/marker
   - update the :copyright: tag/marker (i.e. 2024-2025, 2024-2026, etc.)
+- Edit `standard/sections/clause_5_conventions.adoc`
+  - NOTE: The schema document will only be published on https://schemas.wmo.int/wnm/x.y.z once the standard has been approved.
+- Edit `standard/sections/annex_b_schemas.adoc`
 - Edit `kpi/index.adoc`
   - update the `:version:` tag/marker
+- Edit `kpi/README.md`
+  - WNM schema: https://schemas.wmo.int/wnm/x.y.z/schemas/wis2-notification-message-bundled.json
 - Edit `schemas/wis2-notification-message-bundled.json`
   - update the `$id` property
 - Commit to `main` branch
